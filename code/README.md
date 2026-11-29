@@ -1,13 +1,7 @@
 # Code
 
-One script per chapter: `chNN_slug.py`. Each script contains every code block of its chapter, in the same order, and runs from top to bottom without errors.
+One script per lesson: `chNN/NN_MM_slug.py`. Each script contains every code block of its lesson, in the same order, and runs from top to bottom without errors. The output shown in the lesson is the output of this script.
 
-Run from the repository folder, with the environment active:
+Run from the repository folder, with the environment `field-to-code-statistics` active. Each lesson says which file to run and what it must print.
 
-```bash
-python code/ch01_first_look.py
-```
-
-In VS Code the scripts can also be run cell by cell: every `# %%` line starts a cell.
-
-Paths to the data are set at the top of each script. See `data/README.md` for where each file comes from and how to get it again.
+See `data/README.md` for where each data file comes from and how to get it again.

@@ -8,7 +8,7 @@ Status of each entry: **checked** (source, licence and file verified) or **to ch
 
 | Dataset | Source | Licence and attribution | Downloaded | Chapters | Status |
 |---|---|---|---|---|---|
-| Towers and spans of the 400 kV lines at the Pajares pass (33 towers, 34 spans) | Pajares project: OpenStreetMap topology, positions checked on PNOA orthophoto and LiDAR | derived data, CC BY 4.0; © OpenStreetMap contributors (ODbL); «PNOA cedido por © Instituto Geográfico Nacional» | 2026-10-17 | 1 | checked (table read in chapter 1, lesson 1) |
+| Towers and spans of the 400 kV lines at the Pajares pass (33 towers, 34 spans) | Pajares project: OpenStreetMap topology, positions checked on PNOA orthophoto and LiDAR | derived data, CC BY 4.0; © OpenStreetMap contributors (ODbL); «PNOA cedido por © Instituto Geográfico Nacional» | 2026-10-17 | 1 | checked |
 | Digital terrain model MDT02, Pajares (2 m) | CNIG / IGN, Centro de Descargas | CC BY 4.0: «Obra derivada de MDT02-cob2 2015-2021 CC-BY 4.0 scne.es» | 2026-09 | to be set | to check |
 | PNOA LiDAR, 3rd coverage (Asturias 2024, Castilla y León 2025) and DTM 1 m derived from it | CNIG / IGN | CC BY 4.0: «PNOA cedido por © Instituto Geográfico Nacional» | 2026-10 | to be set | to check |
 | Active fire detections, Spain 2012–2026: VIIRS S-NPP (request 810761), VIIRS NOAA-20 (839330), MODIS C6.1 (839329) | NASA FIRMS, https://firms.modaps.eosdis.nasa.gov/download/ | open data; acknowledgement: «We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System (FIRMS) (https://earthdata.nasa.gov/firms), part of NASA's Earth Science Data and Information System (ESDIS).» | 2026-09/10 | to be set | to check |

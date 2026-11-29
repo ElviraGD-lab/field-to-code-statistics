@@ -20,12 +20,11 @@ Please open an issue. How to do it: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Run the code
 
-Every code block in the book is also in a tested script in [`code/`](code/). The scripts run top to bottom without errors.
+The code of every lesson is also in a tested script in [`code/`](code/), one file per lesson. The scripts run top to bottom without errors.
 
 ```bash
 conda env create -f environment.yml
 conda activate field-to-code-statistics
-python code/ch01_first_look.py
 ```
 
 ## The series
