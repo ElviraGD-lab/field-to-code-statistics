@@ -29,15 +29,9 @@ project:
     - title: Español
       children:
         - file: es/index.md
-        - file: es/00-prologue.md
-        - file: es/part1/00-part-map.md
-        - file: es/solutions.md
     - title: English
       children:
         - file: en/index.md
-        - file: en/00-prologue.md
-        - file: en/part1/00-part-map.md
-        - file: en/solutions.md
 site:
   template: book-theme
   options:

@@ -8,7 +8,7 @@ An open book on **spatial statistics in Python**, written for engineers and fiel
 
 Book 3 of the *From Field to Code* series. Written in Spanish and English.
 
-> Status: work in progress (started November 2026).
+> Status: work in progress (started November 2026). Lessons are published as the project moves forward.
 
 ## The data
 
