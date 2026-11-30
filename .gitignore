@@ -8,6 +8,8 @@ node_modules/
 # Data: never in git, it is downloaded again (see data/README.md)
 data/*
 !data/README.md
+!data/*.csv
+!data/asturias_municipalities.gpkg
 *.zip
 *.tif
 *.tiff
