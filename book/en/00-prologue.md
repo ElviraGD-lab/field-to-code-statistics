@@ -58,11 +58,13 @@ We take the first: forest growth. Asturias was flown with LiDAR in the summer of
 
 **How much we are looking for.** According to the fourth national forest inventory, beech in Asturias at 1,201–1,400 m, the altitude of the pass, gains on average 0.104 m per year (777 trees). Over 12 seasons that is about 1.2 m.
 
-**How far the surveys disagree by themselves.** We have a check where the answer is known in advance. The pass was flown in 2024 and in 2025. We take open, flat ground: it did not change in a year, so the height difference should be zero. Over 187,211 cells the centre of the differences came out at −0.025 m, and the typical deviation from it at 0.089 m. The ground is the same, yet the numbers differ.
+**How far the surveys disagree by themselves.** We have a check where the answer is known in advance. The pass was flown in 2024 and in 2025. We take open, flat ground: it did not change in a year, so the height difference should be zero. This was worked out in a preliminary calculation of the Pajares project on 17 October 2026. The method: a terrain model with 1 m cells was built from the ground points of each survey, one was subtracted from the other, and only cells with a slope under 10° and no vegetation in either survey were kept. There are 187,211 such cells. The centre of the differences (the median) came out at −0.025 m, and the typical deviation from it at 0.089 m. The ground is the same, yet the numbers differ.
 
 This is the best case: two new dense surveys, a flat open place. The 2012 survey is ten times sparser: 0.5 points per square metre against five. Its technical specification requires an overall height error of no more than 0.20 m and states that in closed forest and on steep slopes the error may be three times larger, that is, up to 0.60 m.
 
-And what a slope does we have seen ourselves in the 2010 survey of the other side of the pass, the León side. Neighbouring strips of the same flight differ by 0.074 m on flat ground, and by 0.55–0.95 m on slopes steeper than 30°.
+What a slope does is shown by a second preliminary calculation of the project, of 10 November 2026, on the 2010 survey of the other side of the pass, the León side. Neighbouring strips of the same flight were compared: in each 5 m cell the lowest point of each strip was taken. On flat ground, with a slope of up to 5°, the strips differ by 0.074 m, and on slopes steeper than 30° by 0.55–0.95 m.
+
+The book will repeat both calculations itself, in the chapter on the centre and spread of numbers, where we learn to compute this "typical deviation". If our numbers come out different, we will correct them here too.
 
 Puerto de Pajares is closed forest on steep slopes. We are looking for about 1.2 m where the error of each of the two surveys may be tens of centimetres. Whether the growth is visible with such an error cannot be judged by eye. It has to be calculated.
 
@@ -109,5 +111,5 @@ Every lesson has questions and exercises with answers, and at the end a place wh
 - ITC-LAT 07, section 5.12.1 (Real Decreto 223/2008): https://normatia.com/es/normativa/reglamento-lineas-alta-tension/2025/instruccion-tecnica-complementaria-itc-lat-07-lineas-aereas-con-conductores/
 - Beech growth: Cuarto Inventario Forestal Nacional, Asturias, table 926, *Fagus sylvatica*, 1,201–1,400 m belt, 777 trees. Fuente: MITECO.
 - Technical specifications of the PNOA surveys of 2012 (RMSEZ ≤ 0.20 m; in closed vegetation and on steep slopes, up to 3 × RMSE) and of 2010. «PNOA cedido por © Instituto Geográfico Nacional».
-- Comparison of the 2024 and 2025 surveys and of the 2010 strips: quality control of the Pajares project on PNOA LiDAR.
+- Comparison of the 2024 and 2025 surveys (17 October 2026) and of the 2010 strips (10 November 2026): preliminary calculations of the Pajares project on PNOA LiDAR; in the book they are recalculated in the chapter "Numbers: centre and spread".
 - Towers and spans: © OpenStreetMap contributors, ODbL 1.0; position checked against the orthophoto and PNOA LiDAR.

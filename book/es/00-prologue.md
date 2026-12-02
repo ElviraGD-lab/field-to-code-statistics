@@ -58,11 +58,13 @@ Tomamos el primero: el crecimiento del bosque. Sobre Asturias se voló con LiDAR
 
 **Cuánto buscamos.** Según el cuarto inventario forestal nacional, el haya en Asturias, a una altitud de 1201–1400 m, que es donde está el puerto, crece de media 0,104 m al año (777 árboles). En 12 temporadas, unos 1,2 m.
 
-**Cuánto difieren los vuelos por sí mismos.** Tenemos una comprobación en la que la respuesta se conoce de antemano. Sobre el puerto se voló en 2024 y en 2025. Tomamos terreno abierto y llano: en un año no ha cambiado, y la diferencia de alturas debería ser cero. Con 187 211 celdas, el centro de las diferencias salió −0,025 m, y la desviación habitual respecto a él, 0,089 m. El terreno es el mismo y los números son distintos.
+**Cuánto difieren los vuelos por sí mismos.** Tenemos una comprobación en la que la respuesta se conoce de antemano. Sobre el puerto se voló en 2024 y en 2025. Tomamos terreno abierto y llano: en un año no ha cambiado, y la diferencia de alturas debería ser cero. Es lo que mide un cálculo preliminar del proyecto Pajares del 17 de octubre de 2026. El método es este: con los puntos de suelo de cada vuelo se construyó un modelo del terreno con celdas de 1 m, se restó uno del otro y se dejaron solo las celdas con pendiente menor de 10° y sin vegetación en ninguno de los dos vuelos. Son 187 211 celdas. El centro de las diferencias (la mediana) salió −0,025 m, y la desviación habitual respecto a él, 0,089 m. El terreno es el mismo y los números son distintos.
 
 Este es el mejor caso: dos vuelos nuevos y densos, un lugar llano y abierto. El vuelo de 2012 es diez veces menos denso: 0,5 puntos por metro cuadrado frente a cinco. Sus especificaciones técnicas exigen un error total en altura no mayor de 0,20 m y precisan que en bosque cerrado y en laderas empinadas el error puede ser el triple, es decir, hasta 0,60 m.
 
-Y lo que hace la ladera lo vimos nosotros mismos en el vuelo de 2010 del otro lado del puerto, el de León. Las pasadas contiguas de un mismo vuelo difieren en 0,074 m en terreno llano, y en 0,55–0,95 m en laderas de más de 30°.
+Lo que hace la ladera lo muestra un segundo cálculo preliminar del proyecto, del 10 de noviembre de 2026, en el vuelo de 2010 del otro lado del puerto, el de León. Se compararon pasadas contiguas de un mismo vuelo: en cada celda de 5 m se tomó el punto más bajo de cada pasada. En terreno llano, con pendiente de hasta 5°, las pasadas difieren en 0,074 m, y en laderas de más de 30°, en 0,55–0,95 m.
+
+El libro repetirá los dos cálculos por su cuenta, en el capítulo sobre el centro y la dispersión de los números, donde aprenderemos a calcular esa «desviación habitual». Si nuestros números salen distintos, los corregiremos también aquí.
 
 Puerto de Pajares es bosque cerrado en laderas empinadas. Buscamos unos 1,2 m allí donde el error de cada uno de los dos vuelos puede ser de decenas de centímetros. Si el crecimiento se ve con ese error, no se puede decir a ojo. Hay que calcularlo.
 
@@ -109,5 +111,5 @@ En cada lección hay preguntas y ejercicios con respuestas y, al final, un lugar
 - ITC-LAT 07, apartado 5.12.1 (Real Decreto 223/2008): https://normatia.com/es/normativa/reglamento-lineas-alta-tension/2025/instruccion-tecnica-complementaria-itc-lat-07-lineas-aereas-con-conductores/
 - Crecimiento del haya: Cuarto Inventario Forestal Nacional, Asturias, tabla 926, *Fagus sylvatica*, franja de 1201–1400 m, 777 árboles. Fuente: MITECO.
 - Especificaciones técnicas de los vuelos PNOA de 2012 (RMSEZ ≤ 0,20 m; en vegetación cerrada y en laderas empinadas, hasta 3 × RMSE) y de 2010. «PNOA cedido por © Instituto Geográfico Nacional».
-- Comparación de los vuelos de 2024 y 2025 y de las pasadas de 2010: control de calidad del proyecto Pajares con el LiDAR del PNOA.
+- Comparación de los vuelos de 2024 y 2025 (17/10/2026) y de las pasadas de 2010 (10/11/2026): cálculos preliminares del proyecto Pajares con el LiDAR del PNOA; en el libro se recalculan en el capítulo «Los números: centro y dispersión».
 - Apoyos y vanos: © OpenStreetMap contributors, ODbL 1.0; posición comprobada con la ortofoto y el LiDAR del PNOA.
