@@ -28,13 +28,15 @@ There are three programs, all free:
 | **Visual Studio Code** | the editor in which we write and run code |
 | **a browser** | to read the book and the documentation |
 
-How to install and check all this is explained step by step in the lesson "Setting up the workplace" in the first chapter. Until then no programs are needed: the prologue, this page and the first lesson can be read without a computer.
+How to install and check all this is explained step by step in the first lesson of the book, "The workplace". Until then no programs are needed: the prologue and this page can be read without a computer.
 
 QGIS is not required for the book. We make the maps in Python. But if you have QGIS installed, you can open any data file of the book in it and look at it with your own eyes – that is always useful.
 
 ## How a lesson is built
 
 One lesson is one topic, covered in full. A lesson does not lean on "as we remember": everything needed to understand it is said in the lesson itself, including the explanation of code that has appeared before. The repetition is deliberate: that is how things stick.
+
+Each lesson starts with three lines: **Skill** – what you will be able to do after it; **In the project** – where the Pajares project needs it; **Based on** – the book and chapter the lesson is built on.
 
 Every lesson has the same sections:
 

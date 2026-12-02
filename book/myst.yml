@@ -32,12 +32,14 @@ project:
         - file: es/00-prologue.md
         - file: es/00-how-to-use.md
         - file: es/part1/01-00-part-map.md
+        - file: es/part1/01-01-workplace.md
     - title: English
       children:
         - file: en/index.md
         - file: en/00-prologue.md
         - file: en/00-how-to-use.md
         - file: en/part1/01-00-part-map.md
+        - file: en/part1/01-01-workplace.md
 site:
   template: book-theme
   options:

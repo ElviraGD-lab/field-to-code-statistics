@@ -28,13 +28,15 @@ Los programas son tres, todos gratuitos:
 | **Visual Studio Code** | el editor en el que escribimos y ejecutamos el código |
 | **navegador** | para leer el libro y la documentación |
 
-Cómo instalar y comprobar todo esto lo cuenta, paso a paso, la lección «Montamos el puesto de trabajo» del primer capítulo. Hasta entonces los programas no hacen falta: el prólogo, esta página y la primera lección se leen sin ordenador.
+Cómo instalar y comprobar todo esto lo cuenta, paso a paso, la primera lección del libro, «El puesto de trabajo». Hasta entonces los programas no hacen falta: el prólogo y esta página se leen sin ordenador.
 
 QGIS no es necesario para el libro. Los mapas los hacemos en Python. Pero si tienes QGIS instalado, puedes abrir en él cualquier archivo de datos del libro y mirarlo con tus propios ojos: siempre es útil.
 
 ## Cómo es una lección
 
 Una lección es un tema, tratado por completo. La lección no se apoya en un «como recordamos»: todo lo necesario para entenderla está dicho en ella misma, incluida la explicación del código que ya ha aparecido antes. La repetición es intencionada: así se recuerda.
+
+Al principio de cada lección hay tres líneas: **Qué sabremos hacer**, lo que podrás hacer al terminarla; **En el proyecto**, dónde lo necesita el proyecto Pajares; **En qué nos basamos**, el libro y el capítulo en los que se apoya la lección.
 
 Todas las lecciones tienen los mismos apartados:
 
