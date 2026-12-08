@@ -1,115 +1,48 @@
 ---
-title: "Prólogo. Para qué necesita la estadística un ingeniero"
+title: "Prólogo. ¿Podemos fiarnos de un número?"
 ---
 
-## De dónde sale este libro
+Este libro es el tercero de la serie *From Field to Code*. La serie es el camino de un ingeniero de campo hacia la geoingeniería actual. Cada libro enseña desde cero una herramienta, y la aplicamos enseguida a un proyecto real. El proyecto se llama Pajares. Trata del bosque, los temporales y las líneas eléctricas en el norte de España, y se apoya en tres preguntas: cómo crece el bosque a lo largo de las líneas, qué temporales y cortes de suministro ha habido ya aquí y dónde es más probable que los árboles caigan sobre los conductores.
 
-La serie *From Field to Code* es el camino de un ingeniero que ha trabajado muchos años en el campo y ahora aprende la geoingeniería actual. No aprendemos por herramientas, sino con un proyecto real: cada libro enseña desde cero una herramienta y hace su parte del trabajo común.
+Los otros libros de la serie obtienen y reúnen los datos: el LiDAR da nubes de puntos; el satélite, imágenes; la base de datos lo junta todo en un mismo sitio. Este libro trata de lo que viene después: cómo sacar de los datos una conclusión de la que podamos fiarnos. Eso es la estadística. Y como cada una de nuestras medidas tiene su lugar en el mapa, es estadística espacial. Sin ella, ninguna de las tres preguntas de Pajares tiene respuesta. Por qué, se ve mejor con la primera.
 
-El proyecto se llama Pajares. Es un puerto de montaña entre Asturias y León: bosque, nieve, laderas empinadas y líneas eléctricas en un mismo trozo de terreno. El proyecto tiene tres partes:
+## ¿Veremos crecer el bosque?
 
-1. **El crecimiento del bosque junto a las líneas**, a partir de vuelos LiDAR repetidos desde avión.
-2. **El catálogo de temporales, daños al bosque y cortes de suministro**: qué ha pasado antes y dónde.
-3. **El modelo de riesgo**: dónde es más probable que los árboles caigan sobre la línea en un temporal.
+La primera parte del proyecto quiere conocer la velocidad de crecimiento del bosque a lo largo de las líneas. Los datos son los vuelos LiDAR nacionales del PNOA. Sobre Asturias se voló con LiDAR en 2012 y otra vez en 2024. Restamos la altura de las copas del vuelo antiguo a la del nuevo y obtenemos el crecimiento. Parece sencillo.
 
-Cada una de las tres partes produce números: metros al año, número de incidencias, probabilidad. Este libro trata de cuáles de esos números son de fiar y hasta qué punto. Su pregunta es:
+Ahora miramos los números. Según el Inventario Forestal Nacional, el haya en Asturias crece en altura una media de 0,117 m al año. Es la media de 3285 hayas medidas dos veces, en el tercer y en el cuarto inventario. En los doce años entre los dos vuelos, son unos 1,4 m.
 
-**¿Dónde caerá el bosque sobre las líneas en un temporal, y de qué números nos podemos fiar?**
+Y esta es la precisión del vuelo antiguo. Las especificaciones técnicas del PNOA de 2012 exigen un error en altura no mayor de 0,20 m. Pero en vegetación cerrada y en laderas empinadas admiten errores hasta tres veces mayores, es decir, de hasta 0,60 m. Además, admiten que las pasadas contiguas difieran en altura hasta 0,40 m. El hayedo de Puerto de Pajares es justo eso: bosque cerrado en laderas empinadas.
 
-La primera mitad de la pregunta es asunto de todo el proyecto. La segunda es asunto de este libro, y sin ella no se puede responder a la primera. Lo mostramos con un solo día.
+Así que buscamos un crecimiento de 1,4 m, cada vuelo puede equivocarse en un sitio así en decenas de centímetros, y el vuelo nuevo tiene su propio error. En un punto concreto, el crecimiento y el error son del mismo orden. La pregunta es sencilla y honesta: ¿veremos el crecimiento del bosque, o veremos ruido y lo llamaremos crecimiento?
 
-## Un día en los datos
+## Cómo responde a esto la estadística
 
-A finales de octubre de 2018 cayó la nieve sobre las montañas de Asturias. Los árboles conservaban todavía toda la hoja y, bajo el peso de la nieve, cayeron por centenares. Los troncos caídos estorbaban a las brigadas de reparación y a las quitanieves. Así lo cuenta un periódico local sobre los concejos de Somiedo, Teverga y Quirós. Sobre Lena y sobre Pajares, ese artículo no dice ni una palabra.
+La respuesta se compone de los mismos pasos que vamos a recorrer en el libro.
 
-De nuestra zona habla otro periódico, al día siguiente. Según sus datos, la compañía Viesgo tenía 679 clientes sin luz: 384 en Pajares, 79 en la parte alta de Casomera y 224 en la parte alta de Tuiza. Sumamos: 384 + 79 + 224 = 687. No 679. Uno de los cuatro números está mal, y por el artículo no se puede saber cuál. Qué dañó exactamente las líneas, el artículo no lo dice.
+Primero **describimos**. Las diferencias de altura son millones, y no se describen con un solo número. Hay que ver cómo se distribuyen: dónde está el centro, cuánta dispersión hay, de dónde salen los valores atípicos. Un valor atípico puede ser un conductor, un árbol talado o un error del vuelo.
 
-Así que el suceso existió, pero los números del periódico no se pueden llevar al cálculo. Hacen falta datos.
+Después decidimos **si podemos fiarnos del número**. Si los errores son aleatorios, al promediar muchos puntos se compensan entre sí, y el crecimiento medio de una zona se conoce con mucha más precisión que el de un solo punto. Cuánta más precisión, lo dice la estadística. Y también da la respuesta de forma honesta: «el crecimiento en esta zona está entre tal y tal valor».
 
-Tenemos una tabla del servicio 112 Asturias: incidencias con árboles y líneas, por días y concejos, desde el 15 de junio de 2012 hasta el 19 de noviembre de 2026. Tiene 32 847 filas y 35 461 incidencias en 78 concejos. El 28 de octubre de 2018, en el concejo de Lena, donde está el puerto, hay registradas 20 incidencias:
+Luego viene **el lugar**, y aquí todo cambia. Los errores del vuelo no están repartidos por los puntos de forma independiente: los puntos vecinos suelen equivocarse igual. Una pasada entera puede estar un poco subida o bajada respecto a la de al lado. Un millón de puntos vecinos con un error común no son un millón de pruebas independientes, y un promedio simple dará una seguridad falsa. Lo cercano se parece a lo cercano, tanto en el bosque como en los errores. Sobre esta idea se levanta toda la estadística espacial.
 
-| Tipo de incidencia | Número |
-|---|---|
-| Árbol o rama sobre vía o vehículo | 9 |
-| Caída de árbol | 8 |
-| Falta de suministro eléctrico | 2 |
-| Caída de tendido eléctrico o poste | 1 |
+Y por último, **el mapa y su comprobación**. No necesitamos un solo número, sino un mapa del crecimiento a lo largo de la línea y, a su lado, un mapa de dónde podemos equivocarnos. El modelo que construye ese mapa se comprueba de forma honesta: en lugares que no ha visto. Si no, la vecindad le ayudará a «acertar» y ocultará su debilidad.
 
-Veinte, ¿es mucho o poco? El número por sí solo no dice nada. Hay que compararlo con algo. Lo comparamos con el resto de los días de Lena en la misma tabla:
+Las otras dos preguntas de Pajares funcionan igual. ¿Caen más árboles en un concejo porque allí de verdad es más peligroso? ¿O allí simplemente hay más bosque y más gente que llama al 112, mientras que en un concejo pequeño la proporción da saltos con un solo caso? Y si un modelo predice dónde caerá un árbol sobre un conductor, ¿hasta qué punto podemos fiarnos de él lejos de los lugares donde se entrenó?
 
-- días en total en la tabla: 5271;
-- días en los que en Lena hay registrada al menos una incidencia: 371;
-- en 236 de ellos hay una sola incidencia;
-- el 28 de octubre de 2018 es el día con más incidencias de todo el periodo; el segundo es el 5 de febrero de 2018, con 15 incidencias.
+## Por qué es la base
 
-Ahora el número tiene sentido: un día normal en Lena es cero, uno poco frecuente es una, y aquí son veinte. El temporal se ve en los datos.
+No es algo propio de nuestro proyecto. Cualquier proyecto de un geoingeniero funciona así: medimos en puntos sueltos y la decisión hace falta para todo el territorio. Entre los puntos y el territorio siempre está la misma pregunta: ¿podemos fiarnos de lo que hemos sacado de los datos?
 
-Pero no se puede leer como «cayeron 20 árboles». El propio servicio 112 lo advierte: son llamadas, no daños comprobados, y un mismo suceso puede figurar bajo varios tipos. El árbol que cayó en el bosque, donde no había nadie para llamar, ni siquiera entró en la tabla.
+El código de cualquier cálculo de este tipo ocupa unas pocas líneas y se puede copiar. Entender si la respuesta es correcta no se puede copiar. Por eso este libro trata ante todo de entender, y el código es la herramienta con la que lo comprobamos.
 
-## Qué pregunta la norma y qué preguntamos nosotros
+## Qué vamos a recorrer
 
-La norma española para líneas aéreas, la ITC-LAT 07, habla en su apartado 5.12.1 de los árboles junto a las líneas. Hay que talar los que, al inclinarse o caer, pueden alcanzar los conductores. La norma nombra de qué depende el peligro: la especie y el estado del árbol, la pendiente y el estado del terreno, la posición del árbol respecto a la línea. En el apartado no hay ningún método para valorar si el árbol caerá.
+Empezamos desde cero, sin necesidad de saber estadística de antemano: qué hay escrito en una fila de una tabla y cómo describir muchos números. Después, el azar, la muestra y la pregunta de si podemos fiarnos de un número. Después, el lugar: los vecinos, las superficies entre los puntos, los sucesos en el mapa. Y al final, los modelos sobre el mapa y su comprobación honesta, justo hasta donde lo necesita el proyecto Pajares. Trabajaremos en Python, con datos abiertos reales de Asturias: el inventario forestal, los focos de incendio detectados por satélite, las llamadas al servicio 112 y el modelo digital del terreno.
 
-La norma pregunta: ¿alcanzará el árbol el conductor si cae? El proyecto añade una segunda pregunta: ¿caerá en un temporal? A lo largo de una línea de montaña hay muchísimos árboles que pueden alcanzarla, y hace falta un orden: por cuáles empezar. Para tenerlo hay que saber cómo crece el bosque junto a las líneas, qué pasó en los temporales anteriores, y unir una cosa con la otra mediante un modelo. Cada uno de esos tres conocimientos es un número con error.
-
-## Señal y ruido
-
-Tomamos el primero: el crecimiento del bosque. Sobre Asturias se voló con LiDAR en el verano de 2012 y en el verano de 2024. La altura de los árboles en el segundo vuelo menos la altura en el primero es el crecimiento en 12 temporadas.
-
-**Cuánto buscamos.** Según el cuarto inventario forestal nacional, el haya en Asturias, a una altitud de 1201–1400 m, que es donde está el puerto, crece de media 0,104 m al año (777 árboles). En 12 temporadas, unos 1,2 m.
-
-**Cuánto difieren los vuelos por sí mismos.** Tenemos una comprobación en la que la respuesta se conoce de antemano. Sobre el puerto se voló en 2024 y en 2025. Tomamos terreno abierto y llano: en un año no ha cambiado, y la diferencia de alturas debería ser cero. Es lo que mide un cálculo preliminar del proyecto Pajares del 17 de octubre de 2026. El método es este: con los puntos de suelo de cada vuelo se construyó un modelo del terreno con celdas de 1 m, se restó uno del otro y se dejaron solo las celdas con pendiente menor de 10° y sin vegetación en ninguno de los dos vuelos. Son 187 211 celdas. El centro de las diferencias (la mediana) salió −0,025 m, y la desviación habitual respecto a él, 0,089 m. El terreno es el mismo y los números son distintos.
-
-Este es el mejor caso: dos vuelos nuevos y densos, un lugar llano y abierto. El vuelo de 2012 es diez veces menos denso: 0,5 puntos por metro cuadrado frente a cinco. Sus especificaciones técnicas exigen un error total en altura no mayor de 0,20 m y precisan que en bosque cerrado y en laderas empinadas el error puede ser el triple, es decir, hasta 0,60 m.
-
-Lo que hace la ladera lo muestra un segundo cálculo preliminar del proyecto, del 10 de noviembre de 2026, en el vuelo de 2010 del otro lado del puerto, el de León. Se compararon pasadas contiguas de un mismo vuelo: en cada celda de 5 m se tomó el punto más bajo de cada pasada. En terreno llano, con pendiente de hasta 5°, las pasadas difieren en 0,074 m, y en laderas de más de 30°, en 0,55–0,95 m.
-
-El libro repetirá los dos cálculos por su cuenta, en el capítulo sobre el centro y la dispersión de los números, donde aprenderemos a calcular esa «desviación habitual». Si nuestros números salen distintos, los corregiremos también aquí.
-
-Puerto de Pajares es bosque cerrado en laderas empinadas. Buscamos unos 1,2 m allí donde el error de cada uno de los dos vuelos puede ser de decenas de centímetros. Si el crecimiento se ve con ese error, no se puede decir a ojo. Hay que calcularlo.
-
-Lo que queremos saber lo llamamos **señal**: los árboles han crecido tanto. Todo lo demás que ha entrado en el número es **ruido**: el error del instrumento, la ladera, la densidad de puntos, otra estación del año. Un número medido tiene siempre dos partes:
-
-`measurement = signal + noise`
-
-Las mismas dos partes están en cada número de este prólogo:
-
-| Número | Señal | Ruido |
-|---|---|---|
-| crecimiento de unos 1,2 m en 12 temporadas | cuánto han crecido los árboles | el error de altura en cada uno de los dos vuelos |
-| 20 incidencias en Lena | qué hizo el temporal con el bosque y las líneas | el doble recuento; alguien que no llamó; los días normales también dan llamadas |
-| 679 clientes sin luz | cuánta gente se quedó sin luz | un error en el propio artículo: las partes suman 687 |
-
-La estadística es el conjunto de maneras de separar la señal del ruido y de decir cuánto ruido ha quedado. Sin ella, el proyecto produce números pero no sabe lo que valen: no se puede decir si el bosque ha crecido o son los dos vuelos los que no coinciden, si las llamadas son muchas o son las que hay también sin temporal, si el modelo es mejor que una regla sencilla o ha tenido suerte.
-
-## Qué da este libro y qué no da
-
-**Da.** Toda la base de la estadística desde cero y la estadística espacial en Python, en la medida que necesitan el proyecto y el trabajo de un ingeniero en una empresa:
-
-- mirar los datos antes de calcular y entender qué es lo que no ven;
-- describir la dispersión y la relación entre dos magnitudes;
-- entender el azar con experimentos en el ordenador;
-- dar a un número su incertidumbre y decidir si es de fiar;
-- trabajar con puntos, rásteres y áreas, y tener en cuenta que los lugares cercanos se parecen;
-- construir superficies y mapas junto con su mapa de incertidumbre;
-- comprobar el modelo en lugares y temporales que no ha visto.
-
-Al final del libro resolvemos con estos medios los problemas del proyecto: el crecimiento del bosque con su incertidumbre, la proporción de cortes debidos a árboles, el modelo de riesgo frente a una regla sencilla.
-
-**No da.** El lenguaje Python en sí: lo enseña el libro *PyQGIS from Scratch*; aquí cada línea de código se explica con palabras, pero lo que aprendemos es estadística. Demostraciones matemáticas. Métodos que no necesitan ni el proyecto ni el trabajo: en el libro no están.
-
-## Cómo vamos a aprender
-
-Una lección es un tema, tratado por completo. Primero el sentido y el experimento con datos, después la fórmula. Los datos son solo reales: los 33 apoyos y los 34 vanos de la línea de 400 kV junto a Puerto de Pajares, la tabla del 112, el LiDAR, el inventario forestal. Cada número del libro sale de un cálculo que se puede repetir o de un documento que se puede abrir. Si el resultado no coincide con lo esperado, lo mostramos: los errores y los callejones sin salida son parte del camino.
-
-En cada lección hay preguntas y ejercicios con respuestas y, al final, un lugar donde puedes comprobar lo mismo con tus datos. Qué hace falta para trabajar y cómo son las lecciones lo cuenta la página siguiente, «Cómo trabajar con este libro».
+Cómo son las lecciones y cómo trabajar con ellas, en la página siguiente.
 
 ## Fuentes
 
-- Tabla del 112. «Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturias. Extracción de 19/11/2026». Todos los números sobre Lena están calculados con esta tabla.
-- Octubre de 2018: La Voz del Trubia, 29/10/2018, https://lavozdeltrubia.es/2018/10/29/somiedo-teverga-y-parte-de-quiros-siguen-sin-luz-por-el-temporal/ ; OKDiario, 30/10/2018, https://okdiario.com/espana/temporal-deja-sin-luz-tres-dias-mas-4-500-personas-asturias-3291859 . Aquí la prensa solo cuenta el suceso; sus números no entran en los cálculos.
-- ITC-LAT 07, apartado 5.12.1 (Real Decreto 223/2008): https://normatia.com/es/normativa/reglamento-lineas-alta-tension/2025/instruccion-tecnica-complementaria-itc-lat-07-lineas-aereas-con-conductores/
-- Crecimiento del haya: Cuarto Inventario Forestal Nacional, Asturias, tabla 926, *Fagus sylvatica*, franja de 1201–1400 m, 777 árboles. Fuente: MITECO.
-- Especificaciones técnicas de los vuelos PNOA de 2012 (RMSEZ ≤ 0,20 m; en vegetación cerrada y en laderas empinadas, hasta 3 × RMSE) y de 2010. «PNOA cedido por © Instituto Geográfico Nacional».
-- Comparación de los vuelos de 2024 y 2025 (17/10/2026) y de las pasadas de 2010 (10/11/2026): cálculos preliminares del proyecto Pajares con el LiDAR del PNOA; en el libro se recalculan en el capítulo «Los números: centro y dispersión».
-- Apoyos y vanos: © OpenStreetMap contributors, ODbL 1.0; posición comprobada con la ortofoto y el LiDAR del PNOA.
+- MITECO, Cuarto Inventario Forestal Nacional, Asturias, tabla 926 «Media del incremento anual de altura por formación arbolada, especie, clase diamétrica, altitud y exposición»: *Fagus sylvatica*, 341 filas, 3285 árboles; crecimiento medio anual en altura ponderado por el número de árboles: 0,117 m (recalculado el 07/12/2026, archivo `33-926.xls`).
+- IGN/CNIG, PNOA, «Especificaciones técnicas — vuelo LiDAR», 2012, apartado 2.2, puntos s, t, v: RMSEz ≤ 0,20 m; en zonas de vegetación cerrada y de laderas empinadas se admiten errores de hasta 3 × RMSE; diferencia de altura entre pasadas ≤ 0,40 m.

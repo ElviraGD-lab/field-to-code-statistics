@@ -31,15 +31,21 @@ project:
         - file: es/index.md
         - file: es/00-prologue.md
         - file: es/00-how-to-use.md
-        - file: es/part1/01-00-part-map.md
-        - file: es/part1/01-01-workplace.md
+        - title: "Paso 1. Describir lo que hemos medido"
+          children:
+            - file: es/step1/01-workplace.md
+            - file: es/step1/02-one-row.md
+            - file: es/step1/03-numeric.md
     - title: English
       children:
         - file: en/index.md
         - file: en/00-prologue.md
         - file: en/00-how-to-use.md
-        - file: en/part1/01-00-part-map.md
-        - file: en/part1/01-01-workplace.md
+        - title: "Step 1. Describing what we measured"
+          children:
+            - file: en/step1/01-workplace.md
+            - file: en/step1/02-one-row.md
+            - file: en/step1/03-numeric.md
 site:
   template: book-theme
   options:

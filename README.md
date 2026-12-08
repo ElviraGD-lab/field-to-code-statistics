@@ -12,7 +12,7 @@ Book 3 of the *From Field to Code* series. Written in Spanish and English.
 
 ## The data
 
-Every chapter works on real open data from Asturias (Spain), most of it from the Pajares project on forests, storms and power lines: national LiDAR and elevation models, power line towers and spans, wildfire detections, weather records and municipal boundaries. Sources and licences are listed in [`data/README.md`](data/README.md).
+Every chapter works on real open data from Asturias (Spain), first the trees of the Fourth National Forest Inventory (IFN4), then data of the Pajares project on forests, storms and power lines: national LiDAR and elevation models, power line towers and spans, wildfire detections, weather records and municipal boundaries. Sources and licences are listed in [`data/README.md`](data/README.md).
 
 ## Found a mistake?
 
