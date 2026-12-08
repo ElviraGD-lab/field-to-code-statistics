@@ -18,7 +18,7 @@ We need three things, and each has its own role.
 
 ## Step 1. We install Miniforge
 
-The installers are on the page https://conda-forge.org/download/: for macOS with Apple Silicon and Intel processors, for Linux and for Windows.
+The installers are on the page <https://conda-forge.org/download/>: for macOS with Apple Silicon and Intel processors, for Linux and for Windows.
 
 **macOS and Linux.** We download the installer for our computer, open Terminal in the downloads folder and run it:
 
