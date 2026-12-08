@@ -1,5 +1,7 @@
 ---
 title: "Lesson 3. Numeric variables"
+site:
+  hide_footer_links: true
 ---
 
 In lesson 2 we found out what one row of the tree table describes: a record of a tree on a plot. Now we look at the table from the other side, by columns.

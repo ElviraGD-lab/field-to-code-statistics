@@ -46,6 +46,16 @@ project:
             - file: en/step1/01-workplace.md
             - file: en/step1/02-one-row.md
             - file: en/step1/03-numeric.md
+    - title: Русский
+      children:
+        - file: ru/index.md
+        - file: ru/00-prologue.md
+        - file: ru/00-how-to-use.md
+        - title: "Шаг 1. Описать то, что мы измерили"
+          children:
+            - file: ru/step1/01-workplace.md
+            - file: ru/step1/02-one-row.md
+            - file: ru/step1/03-numeric.md
 site:
   template: book-theme
   options:
