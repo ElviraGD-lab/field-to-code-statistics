@@ -14,7 +14,7 @@ Sirve cualquier ordenador: Mac, Windows o Linux. Todos los programas son gratuit
 
 Cada lección responde a una pregunta. Primero trabajamos la idea con un ejemplo pequeño: dos o tres parcelas y unos pocos números que se pueden tener en la cabeza y calcular a mano. Cuando la idea está clara, hacemos lo mismo con datos reales en Python, paso a paso: un trozo pequeño de código, su salida y lo que vemos en esa salida. Al final hay preguntas de comprensión y ejercicios de código. Las respuestas están escondidas bajo un botón.
 
-Los datos son datos abiertos de Asturias: el inventario forestal, los focos de incendio detectados por satélite, las llamadas al servicio 112 y el modelo digital del terreno. La propia lección dice de dónde descargar el archivo, dónde ponerlo y cómo comprobar que está completo. Los archivos originales no los cambiamos nunca: trabajamos con copias.
+Los datos son datos reales de Asturias: abiertos (el inventario forestal, los focos de incendio detectados por satélite y el modelo digital del terreno) y las llamadas al servicio 112, obtenidas por solicitud. La propia lección dice de dónde descargar el archivo y dónde ponerlo. Los archivos originales no los cambiamos nunca: trabajamos con copias.
 
 ## Cómo estudiar para que se quede
 

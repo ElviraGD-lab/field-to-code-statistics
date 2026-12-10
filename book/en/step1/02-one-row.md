@@ -442,5 +442,6 @@ There are 7 rows and 5 living measured trees.
 
 ## Sources
 
-- Data: Fuente: Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO), Inventario Forestal Nacional (IFN4), open field database for Asturias, tree table.
-- MITECO, «Cuarto Inventario Forestal Nacional: descripción de los códigos de la base de datos de campo» – the meaning of the tree numbers in IFN3 and IFN4, the units of diameter and height, the quality and form codes.
+- Data: Fuente: Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO), Inventario Forestal Nacional (IFN4), open field database for Asturias, tree table. Download page of the IFN4 databases: https://www.miteco.gob.es/es/biodiversidad/temas/inventarios-nacionales/inventario-forestal-nacional/cuarto_inventario.html
+- MITECO, «Cuarto Inventario Forestal Nacional: descripción de los códigos de la base de datos de campo» – the meaning of the tree numbers in IFN3 and IFN4, the units of diameter and height, the quality and form codes (annex 39 – tree numbers): https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/ifn/ifn4/documentador_ifn4_campo_tcm30-536595.pdf
+- MITECO, «Cuarto Inventario Forestal Nacional: Principado de Asturias» – years of the field work: IFN3 in 1998, IFN4 from October 2009 to April 2010: https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/asturias_tcm30-531782.pdf

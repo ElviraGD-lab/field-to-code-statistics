@@ -442,5 +442,6 @@ Hay 7 filas y 5 árboles vivos medidos.
 
 ## Fuentes
 
-- Datos: Fuente: Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO), Inventario Forestal Nacional (IFN4), base de datos de campo abierta de Asturias, tabla de árboles.
-- MITECO, «Cuarto Inventario Forestal Nacional: descripción de los códigos de la base de datos de campo»: significado de los números de árbol en el IFN3 y el IFN4, unidades del diámetro y la altura, códigos de calidad y forma.
+- Datos: Fuente: Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO), Inventario Forestal Nacional (IFN4), base de datos de campo abierta de Asturias, tabla de árboles. Página de descarga de las bases del IFN4: https://www.miteco.gob.es/es/biodiversidad/temas/inventarios-nacionales/inventario-forestal-nacional/cuarto_inventario.html
+- MITECO, «Cuarto Inventario Forestal Nacional: descripción de los códigos de la base de datos de campo»: significado de los números de árbol en el IFN3 y el IFN4, unidades del diámetro y la altura, códigos de calidad y forma (anexo 39: números de árbol): https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/ifn/ifn4/documentador_ifn4_campo_tcm30-536595.pdf
+- MITECO, «Cuarto Inventario Forestal Nacional: Principado de Asturias»: años del trabajo de campo, IFN3 en 1998 e IFN4 de octubre de 2009 a abril de 2010: https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/asturias_tcm30-531782.pdf

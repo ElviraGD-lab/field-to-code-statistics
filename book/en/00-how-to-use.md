@@ -14,7 +14,7 @@ Any computer will do: macOS, Windows or Linux. All the programs are free. We wor
 
 Each lesson answers one question. First we work through the idea on a small example: two or three plots and a few numbers that you can keep in your head and calculate by hand. Once the idea is clear, we do the same thing on real data in Python, step by step: a small piece of code, its output, and what we see in that output. At the end there are questions to check understanding and exercises with code. The answers are hidden under a button.
 
-The data are open data for Asturias: the forest inventory, fire detections from satellites, calls to the 112 service, a terrain model. The lesson itself says where to download each file, where to put it and how to check that it is complete. We never change the original files; we work with copies.
+The data are real data for Asturias: open data (the forest inventory, fire detections from satellites, a terrain model) and calls to the 112 service, obtained on request. The lesson itself says where to download each file and where to put it. We never change the original files; we work with copies.
 
 ## How to learn so that it stays
 

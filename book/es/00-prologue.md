@@ -8,7 +8,7 @@ Los otros libros de la serie obtienen y reúnen los datos: el LiDAR da nubes de 
 
 ## ¿Veremos crecer el bosque?
 
-La primera parte del proyecto quiere conocer la velocidad de crecimiento del bosque a lo largo de las líneas. Los datos son los vuelos LiDAR nacionales del PNOA. Sobre Asturias se voló con LiDAR en 2012 y otra vez en 2024. Restamos la altura de las copas del vuelo antiguo a la del nuevo y obtenemos el crecimiento. Parece sencillo.
+La primera parte del proyecto quiere conocer la velocidad de crecimiento del bosque a lo largo de las líneas. Los datos son los vuelos LiDAR nacionales del PNOA. Sobre Asturias hay un vuelo LiDAR de 2012 y otro más reciente, la cobertura PNOA 2024. Restamos la altura de las copas del vuelo antiguo a la del nuevo y obtenemos el crecimiento. Parece sencillo.
 
 Ahora miramos los números. Según el Inventario Forestal Nacional, el haya en Asturias crece en altura una media de 0,117 m al año. Es la media de 3285 hayas medidas dos veces, en el tercer y en el cuarto inventario. En los doce años entre los dos vuelos, son unos 1,4 m.
 
@@ -38,7 +38,7 @@ El código de cualquier cálculo de este tipo ocupa unas pocas líneas y se pued
 
 ## Qué vamos a recorrer
 
-Empezamos desde cero, sin necesidad de saber estadística de antemano: qué hay escrito en una fila de una tabla y cómo describir muchos números. Después, el azar, la muestra y la pregunta de si podemos fiarnos de un número. Después, el lugar: los vecinos, las superficies entre los puntos, los sucesos en el mapa. Y al final, los modelos sobre el mapa y su comprobación honesta, justo hasta donde lo necesita el proyecto Pajares. Trabajaremos en Python, con datos abiertos reales de Asturias: el inventario forestal, los focos de incendio detectados por satélite, las llamadas al servicio 112 y el modelo digital del terreno.
+Empezamos desde cero, sin necesidad de saber estadística de antemano: qué hay escrito en una fila de una tabla y cómo describir muchos números. Después, el azar, la muestra y la pregunta de si podemos fiarnos de un número. Después, el lugar: los vecinos, las superficies entre los puntos, los sucesos en el mapa. Y al final, los modelos sobre el mapa y su comprobación honesta, justo hasta donde lo necesita el proyecto Pajares. Trabajaremos en Python, con datos reales de Asturias: abiertos (el inventario forestal, los focos de incendio detectados por satélite y el modelo digital del terreno) y las llamadas al servicio 112, obtenidas por solicitud.
 
 Cómo son las lecciones y cómo trabajar con ellas, en la página siguiente.
 

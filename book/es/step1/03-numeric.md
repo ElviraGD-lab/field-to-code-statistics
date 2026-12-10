@@ -79,7 +79,7 @@ dtype: object
 
 **Resultado parcial.** Solo `plot_id` se guarda como texto. Las otras nueve columnas pandas las guarda como números. Si la hipótesis es correcta, la tabla tiene nueve variables numéricas.
 
-De paso, aquí está la respuesta a la pregunta de la lección 2: por qué el código de especie aparece como `72.0`. La columna `species_code` se guarda como `float64`, aunque los códigos son enteros. Tiene celdas vacías (las de los tocones), y en pandas una celda vacía `NaN` solo puede estar en una columna de tipo `float64`. En cuanto aparece un vacío en una columna de enteros, pandas guarda toda la columna como números decimales. Esto habla de cómo se guarda la columna, no de que el código se haya vuelto decimal.
+De paso, aquí está la respuesta a la pregunta de la lección 2: por qué el código de especie aparece como `72.0`. La columna `species_code` se guarda como `float64`, aunque los códigos son enteros. Tiene celdas vacías (las de los tocones), y en una columna normal de enteros (`int64`) no hay sitio para una celda vacía. Por eso, en cuanto aparece un vacío en una columna de enteros, pandas, al leer el archivo, guarda toda la columna como números decimales y escribe el vacío como `NaN`. Esto habla de cómo se guarda la columna, no de que el código se haya vuelto decimal.
 
 ## Paso 2. Una columna, una variable
 
@@ -306,7 +306,7 @@ Le ponemos nombre a lo seleccionado y miramos el tamaño. Es el mismo movimiento
 
 El diámetro y la altura se **miden**. Un valor medido puede ser cualquiera dentro de los límites del instrumento: una altura de 19,5 m, 19,52 m, 19,523 m; la precisión solo la limita el instrumento. Una variable así se llama **continua**.
 
-Hay números de otro tipo, los que salen de **contar**: cuántos árboles hay en una parcela. Contamos los árboles vivos medidos de la parcela `0446-A1`. En la lección 2 vimos que un tocón es una fila con `ifn4_tree` igual a 0. Así que los árboles medidos son las filas donde ese número es mayor que cero.
+Hay números de otro tipo, los que salen de **contar**: cuántos árboles hay en una parcela. Contamos los árboles medidos de la parcela `0446-A1`. En la lección 2 vimos que un tocón es una fila con `ifn4_tree` igual a 0, y vimos todas las filas de esta parcela: aparte de los tocones, no tiene otros códigos especiales. Así que aquí los árboles medidos son las filas donde ese número es mayor que cero. Para toda la tabla esta regla no basta: en esta columna hay también otros códigos especiales, por ejemplo 888, el árbol ha muerto. Los veremos en la lección siguiente.
 
 ```python
 # Step 8. A count: how many trees were measured on plot 0446-A1
@@ -434,7 +434,7 @@ La diferencia entre dos números de árbol no mide nada: «árbol 7 menos árbol
 2. ¿Por qué pandas muestra el código de especie `72` como `72.0`?
 
 ::::{dropdown} Respuesta
-En la columna `species_code` hay celdas vacías, las de los tocones. En pandas, una celda vacía `NaN` solo puede estar en una columna de números decimales (`float64`). Por eso toda la columna se guarda como números decimales, y el código entero aparece con `.0`. El código en sí no se ha vuelto decimal.
+En la columna `species_code` hay celdas vacías, las de los tocones. En una columna normal de enteros (`int64`) no hay sitio para una celda vacía; en una columna de números decimales (`float64`) se escribe como `NaN`. Por eso toda la columna se guarda como números decimales, y el código entero aparece con `.0`. El código en sí no se ha vuelto decimal.
 ::::
 
 3. La superficie de una parcela del inventario y el número de árboles que hay en ella, ¿son variables continuas o discretas? ¿De quién son propiedad, del árbol o de la parcela?
@@ -462,10 +462,10 @@ print(trees["diameter2_cm"].max())
 Un tronco de 2,5 m de grosor. En un árbol muy viejo puede darse, pero también puede ser un error de anotación. Con un solo número no se puede saber: estos valores hay que comprobarlos, y de eso nos ocuparemos cuando comprobemos los datos. Un hábito que conviene adquirir desde ya: al ver un valor extremo, preguntarse si es verosímil.
 ::::
 
-2. ¿Cuántos árboles vivos medidos hay en la parcela `0743-A1`? Primero recordamos, por la lección 2, cuántos tiene que haber; después lo comprobamos con código.
+2. ¿Cuántos árboles medidos hay en la parcela `0743-A1`? Primero recordamos, por la lección 2, cuántos tiene que haber; después lo comprobamos con código.
 
 ::::{dropdown} Solución
-En la lección 2 analizamos esta parcela a mano: siete filas, dos tocones y cinco árboles medidos. Lo comprobamos con el mismo movimiento que en el paso 8.
+En la lección 2 analizamos esta parcela a mano: siete filas, dos tocones y cinco árboles medidos. Aparte de los tocones, tampoco tiene otros códigos especiales, así que lo comprobamos con el mismo movimiento que en el paso 8.
 
 ```python
 plot_0743 = trees.query("plot_id == '0743-A1'")
@@ -499,6 +499,6 @@ Hay 689 árboles de menos de 5 m.
 
 ## Fuentes
 
-- Datos: Fuente: Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO), Inventario Forestal Nacional (IFN4), base de datos de campo abierta de Asturias, tabla de árboles.
-- MITECO, «Cuarto Inventario Forestal Nacional: descripción de los códigos de la base de datos de campo»: diámetros en milímetros, altura en metros, códigos de número, especie, calidad y forma.
+- Datos: Fuente: Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO), Inventario Forestal Nacional (IFN4), base de datos de campo abierta de Asturias, tabla de árboles. Página de descarga de las bases del IFN4: https://www.miteco.gob.es/es/biodiversidad/temas/inventarios-nacionales/inventario-forestal-nacional/cuarto_inventario.html
+- MITECO, «Cuarto Inventario Forestal Nacional: descripción de los códigos de la base de datos de campo»: diámetros en milímetros, altura en metros, códigos de número, especie, calidad y forma: https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/ifn/ifn4/documentador_ifn4_campo_tcm30-536595.pdf
 - Documentación de pandas: tipos de datos (`dtypes`), omisión de los valores vacíos en `max` y `min`.

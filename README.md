@@ -6,7 +6,7 @@ Read the book: https://elviragd-lab.github.io/field-to-code-statistics/ · The s
 
 An open book on **spatial statistics in Python**, written for engineers and field specialists who have never studied statistics. It starts with the foundations (looking at data, describing it, probability, intervals, tests, models) and moves step by step into spatial statistics: point patterns, geostatistics and areal data.
 
-Book 3 of the *From Field to Code* series. Written in Spanish and English.
+Book 3 of the *From Field to Code* series. Written in Spanish and English, with a Russian edition.
 
 > Status: work in progress (started November 2026). Lessons are published as the project moves forward.
 

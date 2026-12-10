@@ -442,5 +442,6 @@ print(plot_0743[["plot_id", "tree_number", "ifn3_tree", "ifn4_tree", "diameter1_
 
 ## Источники
 
-- Данные: Fuente: Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO), Inventario Forestal Nacional (IFN4), открытая полевая база Asturias, таблица деревьев.
-- MITECO, «Cuarto Inventario Forestal Nacional: descripción de los códigos de la base de datos de campo» — смысл номеров дерева в IFN3 и IFN4, единицы диаметра и высоты, коды качества и формы.
+- Данные: Fuente: Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO), Inventario Forestal Nacional (IFN4), открытая полевая база Asturias, таблица деревьев. Страница загрузки баз IFN4: https://www.miteco.gob.es/es/biodiversidad/temas/inventarios-nacionales/inventario-forestal-nacional/cuarto_inventario.html
+- MITECO, «Cuarto Inventario Forestal Nacional: descripción de los códigos de la base de datos de campo» — смысл номеров дерева в IFN3 и IFN4, единицы диаметра и высоты, коды качества и формы (приложение 39 — номера дерева): https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/ifn/ifn4/documentador_ifn4_campo_tcm30-536595.pdf
+- MITECO, «Cuarto Inventario Forestal Nacional: Principado de Asturias» — годы полевых работ: IFN3 — 1998, IFN4 — с октября 2009 по апрель 2010: https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/asturias_tcm30-531782.pdf

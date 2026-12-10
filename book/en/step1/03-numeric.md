@@ -81,7 +81,7 @@ dtype: object
 
 **Interim result.** Only `plot_id` is stored as text. pandas stores the other nine columns as numbers. If the guess is right, the table has nine numeric variables.
 
-This also answers the question from lesson 2: why the species code is shown as `72.0`. The column `species_code` is stored as `float64`, although the codes are whole numbers. It has empty cells (for the stumps), and in pandas an empty cell, `NaN`, can only live in a column of type `float64`. As soon as an empty cell appears in a column of whole numbers, pandas stores the whole column as fractional numbers. This tells us how the column is stored, not that the code has become fractional.
+This also answers the question from lesson 2: why the species code is shown as `72.0`. The column `species_code` is stored as `float64`, although the codes are whole numbers. It has empty cells (for the stumps), and an ordinary column of whole numbers (`int64`) has no room for an empty cell. So as soon as an empty cell appears in a column of whole numbers, pandas, when it reads the file, stores the whole column as fractional numbers and writes the empty cell as `NaN`. This tells us how the column is stored, not that the code has become fractional.
 
 ## Step 2. One column – one variable
 
@@ -308,7 +308,7 @@ We name what was selected and look at its size. This is the same move as in less
 
 Diameter and height are **measured**. A measured value can be anything within the limits of the instrument: a height of 19.5 m, 19.52 m, 19.523 m – the precision is limited only by the instrument. Such a variable is called **continuous**.
 
-There are numbers of another kind – those that come from **counting**: how many trees there are on a plot. We count the living measured trees of plot `0446-A1`. In lesson 2 we found that a stump is a row with `ifn4_tree` equal to 0. So the measured trees are the rows where this number is greater than zero.
+There are numbers of another kind – those that come from **counting**: how many trees there are on a plot. We count the measured trees of plot `0446-A1`. In lesson 2 we found that a stump is a row with `ifn4_tree` equal to 0, and we saw all the rows of this plot: apart from stumps, it has no other special codes. So here the measured trees are the rows where this number is greater than zero. For the whole table this rule is not enough: the column also holds other special codes, for example 888 – the tree has died. We look at them in the next lesson.
 
 ```python
 # Step 8. A count: how many trees were measured on plot 0446-A1
@@ -436,7 +436,7 @@ The difference between two numbers measures nothing: "tree 7 minus tree 1" is no
 2. Why does pandas show the species code `72` as `72.0`?
 
 ::::{dropdown} Answer
-The column `species_code` has empty cells – for the stumps. In pandas an empty cell, `NaN`, can only live in a column of fractional numbers (`float64`). So the whole column is stored as fractional numbers, and a whole code is shown with `.0`. The code itself has not become fractional.
+The column `species_code` has empty cells – for the stumps. An ordinary column of whole numbers (`int64`) has no room for an empty cell; in a column of fractional numbers (`float64`) it is written as `NaN`. So the whole column is stored as fractional numbers, and a whole code is shown with `.0`. The code itself has not become fractional.
 ::::
 
 3. Are the area of an inventory plot and the number of trees on it continuous or discrete variables? Whose property are they – a tree's or a plot's?
@@ -464,10 +464,10 @@ print(trees["diameter2_cm"].max())
 A stem 2.5 m thick. For a very old tree this happens, but it may also be a recording error. One number cannot tell us: such values need checking, and we will do that when we check the data. A habit worth starting straight away: when you see an extreme value, ask yourself whether it is plausible.
 ::::
 
-2. How many living measured trees are on plot `0743-A1`? First we recall from lesson 2 how many there should be, then we check with code.
+2. How many measured trees are on plot `0743-A1`? First we recall from lesson 2 how many there should be, then we check with code.
 
 ::::{dropdown} Solution
-In lesson 2 we worked through this plot by hand: seven rows, two stumps, five measured trees. We check with the same move as in step 8.
+In lesson 2 we worked through this plot by hand: seven rows, two stumps, five measured trees. Apart from stumps, it has no other special codes either, so we check with the same move as in step 8.
 
 ```python
 plot_0743 = trees.query("plot_id == '0743-A1'")
@@ -501,6 +501,6 @@ There are 689 trees shorter than 5 m.
 
 ## Sources
 
-- Data: Fuente: Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO), Inventario Forestal Nacional (IFN4), open field database for Asturias, tree table.
-- MITECO, «Cuarto Inventario Forestal Nacional: descripción de los códigos de la base de datos de campo» – diameters in millimetres, height in metres, the codes for tree numbers, species, quality and form.
+- Data: Fuente: Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO), Inventario Forestal Nacional (IFN4), open field database for Asturias, tree table. Download page of the IFN4 databases: https://www.miteco.gob.es/es/biodiversidad/temas/inventarios-nacionales/inventario-forestal-nacional/cuarto_inventario.html
+- MITECO, «Cuarto Inventario Forestal Nacional: descripción de los códigos de la base de datos de campo» – diameters in millimetres, height in metres, the codes for tree numbers, species, quality and form: https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/ifn/ifn4/documentador_ifn4_campo_tcm30-536595.pdf
 - pandas documentation: data types (`dtypes`), skipping of empty values in `max` and `min`.

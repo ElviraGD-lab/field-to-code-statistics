@@ -8,7 +8,7 @@ The other books in the series acquire and assemble data: LiDAR gives point cloud
 
 ## Will we see the forest grow?
 
-The first part of the project wants to know how fast the forest grows along the lines. The data are the national PNOA LiDAR surveys. LiDAR was flown over Asturias in 2012 and again in 2024. We subtract the canopy height of the old survey from the new one and get the growth. It sounds simple.
+The first part of the project wants to know how fast the forest grows along the lines. The data are the national PNOA LiDAR surveys. Asturias has a LiDAR survey from 2012 and a newer one, the PNOA 2024 coverage. We subtract the canopy height of the old survey from the new one and get the growth. It sounds simple.
 
 Now we look at the numbers. According to the National Forest Inventory, beech in Asturias gains on average 0.117 m in height per year. This is the mean over 3,285 beeches that were measured twice, in the third and the fourth inventory. Over the twelve years between the surveys, that is about 1.4 m.
 
@@ -38,7 +38,7 @@ The code for any such calculation takes a few lines, and it can be copied. Under
 
 ## What we will cover
 
-We start from zero; no prior knowledge of statistics is needed: what is recorded in one row of a table and how to describe many numbers. Then randomness, the sample and the question of whether a number can be trusted. Then place: neighbours, surfaces between points, events on the map. And at the end, models on the map and how to check them honestly, exactly as far as the Pajares project needs. We work in Python, on real open data for Asturias: the forest inventory, fire detections from satellites, calls to the 112 service and a terrain model.
+We start from zero; no prior knowledge of statistics is needed: what is recorded in one row of a table and how to describe many numbers. Then randomness, the sample and the question of whether a number can be trusted. Then place: neighbours, surfaces between points, events on the map. And at the end, models on the map and how to check them honestly, exactly as far as the Pajares project needs. We work in Python, on real data for Asturias: open data (the forest inventory, fire detections from satellites and a terrain model) and calls to the 112 service, obtained on request.
 
 How the lessons are built and how to work with them is on the next page.
 
